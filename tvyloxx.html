@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VAYLOX FF | Gaming Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --text: #ffffff;
+      --accent: #ff5700;
+      --accent-dark: #ff8c00;
+      --card-bg: rgba(20, 20, 20, 0.85);
+      --border: rgba(255, 87, 0, 0.3);
+    }
+    body.light {
+      --bg: #f5f5f5;
+      --text: #1a1a1a;
+      --accent: #ff5700;
+      --accent-dark: #e65100;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --border: rgba(255, 87, 0, 0.4);
+    }
+    body.custom {
+      --bg: #0d0d0d;
+      --text: #ffeb3b;
+      --accent: #ff9800;
+      --accent-dark: #f57c00;
+      --card-bg: rgba(30, 30, 30, 0.9);
+      --border: rgba(255, 152, 0, 0.5);
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.6s ease, color 0.6s ease;
+    }
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+      margin: 40px auto;
+      padding: 40px 30px;
+      text-align: center;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      animation: fadeIn 1.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .logo {
+      font-size: 7rem;
+      font-weight: 900;
+      letter-spacing: -6px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px rgba(255,87,0,0.7);
+      margin: 0;
+      animation: pulse 3s infinite alternate;
+    }
+    @keyframes pulse {
+      0% { text-shadow: 0 0 20px rgba(255,87,0,0.5); transform: scale(1); }
+      100% { text-shadow: 0 0 60px rgba(255,87,0,0.9); transform: scale(1.03); }
+    }
+    .subtitle {
+      font-size: 1.8rem;
+      color: var(--accent-dark);
+      margin: 10px 0 40px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .theme-switcher {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 12px;
+      z-index: 10;
+    }
+    .theme-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+    .theme-btn.dark   { background: #111; }
+    .theme-btn.light  { background: #fff; border: 2px solid #ddd; }
+    .theme-btn.custom { background: linear-gradient(45deg, #ff5722, #ff9800); }
+    .theme-btn:hover { transform: scale(1.15); }
+    .section-title {
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin: 40px 0 20px;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-weight: 600;
+    }
+    .id-box {
+      background: rgba(40,40,40,0.6);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin: 15px 0;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    body.light .id-box { background: rgba(240,240,240,0.9); }
+    .id-box:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(255,87,0,0.25);
+      border-color: var(--accent);
+    }
+    .game-name {
+      font-size: 1.4rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .id-number {
+      font-size: 1.9rem;
+      font-weight: bold;
+      word-break: break-all;
+    }
+    .copy-message {
+      position: absolute;
+      bottom: -35px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1rem;
+      color: var(--accent);
+      opacity: 0;
+      transition: all 0.4s;
+      pointer-events: none;
+    }
+    .id-box.copied .copy-message {
+      opacity: 1;
+      bottom: 10px;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+    .social-icon {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(255,87,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      color: var(--accent);
+      transition: all 0.4s ease;
+      border: 2px solid var(--border);
+      text-decoration: none;
+    }
+    .social-icon:hover {
+      transform: translateY(-15px) rotate(8deg) scale(1.15);
+      box-shadow: 0 25px 50px rgba(255,87,0,0.4);
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(255,87,0,0.3), rgba(255,140,0,0.2));
+    }
+    .instagram { color: #e1306c; border-color: #e1306c; }
+    .youtube    { color: #ff0000; border-color: #ff0000; }
+
+    @media (max-width: 480px) {
+      .container { padding: 35px 25px; margin: 20px; }
+      .logo { font-size: 5.5rem; }
+      .subtitle { font-size: 1.5rem; }
+      .social-icon { width: 80px; height: 80px; font-size: 2.3rem; }
+    }
+  </style>
+</head>
+<body class="dark">
+
+  <div id="particles-js"></div>
+
+  <div class="theme-switcher">
+    <button class="theme-btn dark"   onclick="setTheme('dark')"></button>
+    <button class="theme-btn light"  onclick="setTheme('light')"></button>
+    <button class="theme-btn custom" onclick="setTheme('custom')"></button>
+  </div>
+
+  <div class="container">
+    <div class="logo">V</div>
+    <div class="subtitle">VAYLOX FF</div>
+
+    <div class="section-title">Add me on BS / FF!</div>
+
+    <div class="id-box" onclick="copyID('8028145680', this)">
+      <div class="game-name">FREE FIRE</div>
+      <div class="id-number">8028145680</div>
+      <div class="copy-message">Copied to clipboard! ✓</div>
+    </div>
+
+    <div class="id-box" onclick="copyID('313287070743', this)">
+      <div class="game-name">BLOOD STRIKE</div>
+      <div class="id-number">313287070743</div>
+      <div class="copy-message">Copied to clipboard! ✓</div>
+    </div>
+
+    <div class="section-title">To contact me</div>
+
+    <div class="social-links">
+      <a href="https://www.instagram.com/vaylox_ff?igsh=czF0cGpnc2VqNG5j" target="_blank" class="social-icon instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://youtube.com/@vaylox_ff?si=M9fTT9EYdag46oOy" target="_blank" class="social-icon youtube">
+        <i class="fab fa-youtube"></i>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Particles.js config
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+        "color": { "value": "#ff5700" },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.5, "random": true },
+        "size": { "value": 4, "random": true },
+        "line_linked": { "enable": true, "distance": 150, "color": "#ff8c00", "opacity": 0.4, "width": 1 },
+        "move": { "enable": true, "speed": 3, "direction": "none", "random": true, "straight": false, "out_mode": "out" }
+      },
+      "interactivity": {
+        "detect_on": "canvas",
+        "events": { "onhover": { "enable": true, "mode": "repulse" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+        "modes": { "repulse": { "distance": 100, "duration": 0.4 }, "push": { "particles_nb": 4 } }
+      },
+      "retina_detect": true
+    });
+
+    // Theme switcher
+    function setTheme(theme) {
+      document.body.className = theme;
+      localStorage.setItem('theme', theme);
+    }
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    setTheme(savedTheme);
+
+    // Copy ID function
+    function copyID(text, element) {
+      document.querySelectorAll('.id-box').forEach(box => box.classList.remove('copied'));
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          element.classList.add('copied');
+          setTimeout(() => element.classList.remove('copied'), 3000);
+        }).catch(() => fallbackCopy(text, element));
+      } else {
+        fallbackCopy(text, element);
+      }
+    }
+
+    function fallbackCopy(text, element) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        element.classList.add('copied');
+        setTimeout(() => element.classList.remove('copied'), 3000);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(textarea);
+    }
+  </script>
+</body>
+</html>
